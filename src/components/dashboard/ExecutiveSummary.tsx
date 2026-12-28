@@ -3,17 +3,17 @@
 import * as React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { ProcessedData } from '@/types/dashboard';
-import { 
-  Download, 
-  TrendingUp, 
-  TrendingDown, 
-  Users, 
-  GitPullRequest, 
-  Star, 
-  Target, 
-  Activity, 
+import {
+  Download,
+  TrendingUp,
+  TrendingDown,
+  Users,
+  GitPullRequest,
+  Star,
+  Target,
+  Activity,
   ThumbsUp,
-  HelpCircle 
+  HelpCircle
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 import { Button } from '../ui/button';
@@ -60,7 +60,7 @@ export default function ExecutiveSummary({ data }: Props) {
       console.log('Starting export process...');
 
       const result = await exportDashboardAction(data);
-      
+
       if (result.success && result.data) {
         console.log('Export data received, creating blob...');
 
@@ -72,7 +72,7 @@ export default function ExecutiveSummary({ data }: Props) {
           }
 
           const blob = new Blob(
-            [buffer], 
+            [buffer],
             { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
           );
 
@@ -87,11 +87,11 @@ export default function ExecutiveSummary({ data }: Props) {
           const a = document.createElement('a');
           a.href = url;
           a.download = result.filename || `PLDG_Dashboard_${new Date().toISOString().split('T')[0]}.xlsx`;
-          
+
           // Append, click, and cleanup
           document.body.appendChild(a);
           a.click();
-          
+
           // Cleanup with delay to ensure download starts
           setTimeout(() => {
             window.URL.revokeObjectURL(url);
@@ -133,14 +133,16 @@ export default function ExecutiveSummary({ data }: Props) {
               Key metrics and program health indicators
             </p>
           </div>
-          <Button 
+          <Button
             variant="outline"
             size="sm"
             onClick={handleExport}
             disabled={isExporting}
+            aria-label={isExporting ? 'Exporting dashboard report' : 'Export dashboard report'}
+            aria-busy={isExporting}
             className="flex items-center gap-2"
           >
-            <Download className={`w-4 h-4 ${isExporting ? 'animate-spin' : ''}`} />
+            <Download aria-hidden="true" className={`w-4 h-4 ${isExporting ? 'animate-spin' : ''}`} />
             Export Report
           </Button>
         </div>
@@ -154,16 +156,16 @@ export default function ExecutiveSummary({ data }: Props) {
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
                   {insights.weeklyChange.issues >= 0 ? (
-                    <TrendingUp className="text-green-500" size={20} />
+                    <TrendingUp aria-hidden="true" className="text-green-500" size={20} />
                   ) : (
-                    <TrendingDown className="text-red-500" size={20} />
+                    <TrendingDown aria-hidden="true" className="text-red-500" size={20} />
                   )}
                   <span>
                     {Math.abs(insights.weeklyChange.issues)}% WoW
                   </span>
                   <Tooltip>
-                    <TooltipTrigger>
-                      <HelpCircle className="h-4 w-4 text-muted-foreground" />
+                    <TooltipTrigger aria-label="Explain weekly change">
+                      <HelpCircle aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                     </TooltipTrigger>
                     <TooltipContent>{METRIC_EXPLANATIONS.weeklyChange}</TooltipContent>
                   </Tooltip>
@@ -189,8 +191,8 @@ export default function ExecutiveSummary({ data }: Props) {
                   <Star className="text-yellow-500" size={20} />
                   <span>NPS Score: {insights.programHealth.nps}</span>
                   <Tooltip>
-                    <TooltipTrigger>
-                      <HelpCircle className="h-4 w-4 text-muted-foreground" />
+                    <TooltipTrigger aria-label="Explain NPS score">
+                      <HelpCircle aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
                     </TooltipTrigger>
                     <TooltipContent>{METRIC_EXPLANATIONS.npsScore}</TooltipContent>
                   </Tooltip>
@@ -215,8 +217,8 @@ export default function ExecutiveSummary({ data }: Props) {
                 <div key={index} className="flex items-center gap-3">
                   {index === 0 && <Users className="text-blue-500" size={20} />}
                   {index === 1 && <ThumbsUp className="text-green-500" size={20} />}
-                  {index === 2 && (insights.weeklyChange.issues >= 0 ? 
-                    <TrendingUp className="text-green-500" size={20} /> : 
+                  {index === 2 && (insights.weeklyChange.issues >= 0 ?
+                    <TrendingUp className="text-green-500" size={20} /> :
                     <TrendingDown className="text-red-500" size={20} />
                   )}
                   <span>{highlight}</span>
@@ -228,4 +230,4 @@ export default function ExecutiveSummary({ data }: Props) {
       </CardContent>
     </Card>
   );
-} 
+}

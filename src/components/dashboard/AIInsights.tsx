@@ -23,7 +23,7 @@ function MetricCard({ title, value, explanation }: MetricCardProps) {
     <div className="p-4 border rounded-lg">
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="space-y-2">
+          <div className="space-y-2" tabIndex={0} role="group" aria-label={`${title}: ${value}. ${explanation}`}>
             <h4 className="text-sm font-medium text-muted-foreground capitalize">
               {title.replace(/([A-Z])/g, ' $1').trim()}
             </h4>
@@ -53,7 +53,7 @@ export default function AIInsights({ data }: { data: EnhancedProcessedData }) {
             <CardTitle>AI Analysis</CardTitle>
             <CardDescription>Performance Metrics & Insights</CardDescription>
           </div>
-          <Brain className="w-5 h-5 text-muted-foreground" />
+          <Brain aria-hidden="true" className="w-5 h-5 text-muted-foreground" />
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -67,7 +67,7 @@ export default function AIInsights({ data }: { data: EnhancedProcessedData }) {
             />
           ))}
         </div>
-        
+
         {achievements.length > 0 && (
           <div className="space-y-2">
             <h4 className="font-medium">Key Achievements</h4>
@@ -103,4 +103,4 @@ export default function AIInsights({ data }: { data: EnhancedProcessedData }) {
       </CardContent>
     </Card>
   );
-} 
+}

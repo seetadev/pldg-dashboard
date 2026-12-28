@@ -39,21 +39,23 @@ export function Filters({
   };
 
   return (
-    <div className="mb-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between bg-white/50 backdrop-blur-sm rounded-lg p-4 border shadow-sm">
+    <section aria-label="Dashboard filters" className="mb-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between bg-white/50 backdrop-blur-sm rounded-lg p-4 border shadow-sm">
       <div className="flex flex-wrap gap-3">
         <DateRangePicker
           date={dateRange}
           onDateChange={onDateRangeChange}
           className="min-w-[240px]"
         />
-        
+
         <Popover open={isOpen} onOpenChange={setIsOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
+              aria-label={`Filter by tech partner${selectedPartners.length ? `, ${selectedPartners.length} selected` : ''}`}
+              aria-expanded={isOpen}
               className="flex items-center gap-2 h-9 px-3 text-sm font-medium"
             >
-              <Filter className="h-4 w-4" />
+              <Filter aria-hidden="true" className="h-4 w-4" />
               Tech Partners
               {selectedPartners.length > 0 && (
                 <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary">
@@ -73,6 +75,7 @@ export function Filters({
                     selectedPartners.includes(partner) && "bg-primary/10 text-primary"
                   )}
                   onClick={() => togglePartner(partner)}
+                  aria-pressed={selectedPartners.includes(partner)}
                 >
                   {partner}
                 </Button>
@@ -88,11 +91,11 @@ export function Filters({
             onClick={clearFilters}
             className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
           >
-            <X className="h-4 w-4" />
+            <X aria-hidden="true" className="h-4 w-4" />
             Clear
           </Button>
         )}
       </div>
-    </div>
+    </section>
   );
-} 
+}

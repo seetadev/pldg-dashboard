@@ -27,7 +27,7 @@ export function LastUpdated() {
 
   return (
     <div className="flex items-center gap-2">
-      <span className={`text-sm ${isStale ? 'text-yellow-400' : 'text-indigo-200'}`}>
+      <span className={`text-sm ${isStale ? 'text-yellow-400' : 'text-indigo-200'}`} role="status" aria-live="polite">
         {isStale ? 'Data is stale' : `Last updated: ${new Date(lastUpdated).toLocaleTimeString()}`}
       </span>
       <Button
@@ -35,10 +35,12 @@ export function LastUpdated() {
         size="sm"
         onClick={handleRefresh}
         disabled={isFetching}
+        aria-label={isFetching ? 'Refreshing dashboard data' : 'Refresh dashboard data'}
+        aria-busy={isFetching}
         className={`${isStale ? 'text-yellow-400 border-yellow-400' : ''}`}
       >
-        <RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
+        <RefreshCw aria-hidden="true" className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
       </Button>
     </div>
   );
-} 
+}

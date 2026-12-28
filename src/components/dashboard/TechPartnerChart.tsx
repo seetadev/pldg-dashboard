@@ -150,8 +150,8 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
       dataLength: data.length
     });
 
-    return selectedPartner === 'all' 
-      ? data 
+    return selectedPartner === 'all'
+      ? data
       : data.filter(item => item.partner === selectedPartner);
   }, [data, selectedPartner]);
 
@@ -169,9 +169,10 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
                 variant="outline"
                 size="sm"
                 onClick={() => handleRepoClick(selectedPartner)}
+                aria-label={`View ${selectedPartner} issues on GitHub`}
                 className="flex items-center gap-2"
               >
-                <GitPullRequest className="h-4 w-4" />
+                <GitPullRequest aria-hidden="true" className="h-4 w-4" />
                 View Issues
               </Button>
             )}
@@ -179,7 +180,7 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
               value={selectedPartner}
               onValueChange={setSelectedPartner}
             >
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px]" aria-label="Filter activity by tech partner">
                 <SelectValue placeholder="Select Partner" />
               </SelectTrigger>
               <SelectContent>
@@ -195,6 +196,7 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
         </div>
         <ToggleGroup
           type="single"
+          aria-label="Partner activity view"
           value={view}
           onValueChange={(value: string) => value && setView(value as ViewType)}
           className="justify-start mb-6"
@@ -206,15 +208,15 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
             Contributors
           </ToggleGroupItem>
         </ToggleGroup>
-        
+
         <div className="flex flex-wrap gap-4 mt-6">
           {filteredData.map(partner => {
-            const colors = PARTNER_COLORS[partner.partner] || { 
-              bg: 'bg-gray-50', 
-              text: 'text-gray-700', 
-              hover: 'hover:bg-gray-100' 
+            const colors = PARTNER_COLORS[partner.partner] || {
+              bg: 'bg-gray-50',
+              text: 'text-gray-700',
+              hover: 'hover:bg-gray-100'
             };
-            
+
             return (
               <div
                 key={partner.partner}
@@ -240,9 +242,9 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
                               }`}
                             >
                               {insight.type === 'warning' ? (
-                                <AlertCircle className="w-3 h-3" />
+                                <AlertCircle aria-hidden="true" className="w-3 h-3" />
                               ) : (
-                                <CheckCircle className="w-3 h-3" />
+                                <CheckCircle aria-hidden="true" className="w-3 h-3" />
                               )}
                               {insight.title}
                             </a>
@@ -271,4 +273,4 @@ export function TechPartnerChart({ data }: TechPartnerChartProps) {
       </CardContent>
     </Card>
   );
-} 
+}

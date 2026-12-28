@@ -95,10 +95,11 @@ export function ContributorView({ data }: ContributorViewProps) {
                           href={`https://github.com/${contributor.githubUsername}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`Open GitHub profile for ${contributor.githubUsername} in a new tab`}
                           className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800"
                         >
                           {contributor.githubUsername}
-                          <ExternalLink className="h-3 w-3" />
+                          <ExternalLink aria-hidden="true" className="h-3 w-3" />
                         </a>
                       </TooltipTrigger>
                       <TooltipContent side="right" className="max-w-[400px] p-4">

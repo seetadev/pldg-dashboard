@@ -64,22 +64,24 @@ export default function TechnicalProgressChart({ data, githubData }: Props) {
             <CardDescription>Weekly contribution tracking</CardDescription>
           </div>
           <div className="flex gap-2">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="sm"
               onClick={() => window.open(GITHUB_LINKS.board, '_blank')}
+              aria-label="Open GitHub project board in a new tab"
               className="flex items-center gap-1"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink aria-hidden="true" className="w-4 h-4" />
               Project Board
             </Button>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               size="sm"
               onClick={() => window.open(GITHUB_LINKS.issues, '_blank')}
+              aria-label="Open GitHub issues in a new tab"
               className="flex items-center gap-1"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink aria-hidden="true" className="w-4 h-4" />
               Issues
             </Button>
           </div>
@@ -89,18 +91,18 @@ export default function TechnicalProgressChart({ data, githubData }: Props) {
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={combinedData} margin={{ top: 10, right: 30, left: 10, bottom: 10 }}>
             <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-            <XAxis 
-              dataKey="week" 
+            <XAxis
+              dataKey="week"
               tick={{ fontSize: 12 }}
               tickMargin={10}
             />
-            <YAxis 
+            <YAxis
               domain={[0, 'auto']}
               tick={{ fontSize: 12 }}
               tickMargin={10}
             />
-            <Tooltip 
-              contentStyle={{ 
+            <Tooltip
+              contentStyle={{
                 backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 borderRadius: '6px',
                 padding: '8px',
@@ -108,24 +110,24 @@ export default function TechnicalProgressChart({ data, githubData }: Props) {
               }}
             />
             <Legend />
-            <Line 
-              type="monotone" 
+            <Line
+              type="monotone"
               dataKey="New Issues"
               stroke="#2196F3"
               strokeWidth={2}
               dot={{ r: 4, strokeWidth: 2 }}
               activeDot={{ r: 7 }}
             />
-            <Line 
-              type="monotone" 
+            <Line
+              type="monotone"
               dataKey="In Progress"
               stroke="#FFA726"
               strokeWidth={2}
               dot={{ r: 4, strokeWidth: 2 }}
               activeDot={{ r: 7 }}
             />
-            <Line 
-              type="monotone" 
+            <Line
+              type="monotone"
               dataKey="Completed"
               stroke="#66BB6A"
               strokeWidth={2}
@@ -137,4 +139,4 @@ export default function TechnicalProgressChart({ data, githubData }: Props) {
       </CardContent>
     </Card>
   );
-} 
+}

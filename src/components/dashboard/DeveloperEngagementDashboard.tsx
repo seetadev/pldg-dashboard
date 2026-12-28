@@ -24,8 +24,8 @@ export default function DeveloperEngagementDashboard() {
   const [csvData, setCsvData] = useState<EngagementData[]>([]);
   const [isLoadingCSV, setIsLoadingCSV] = useState(true);
   const [errorCSV, setErrorCSV] = useState<string | null>(null);
-  
-  
+
+
 
   useEffect(() => {
     async function loadCSVData() {
@@ -42,7 +42,7 @@ export default function DeveloperEngagementDashboard() {
 
         setCsvData(cleanedData);
         setIsLoadingCSV(false)
-        
+
       } catch (error) {
         console.error('Failed to load CSV:', error);
         setErrorCSV(error instanceof Error ? error.message : 'Failed to load data');
@@ -105,6 +105,7 @@ export default function DeveloperEngagementDashboard() {
             size="sm"
             onClick={refresh}
             className="mt-4 mx-auto"
+            aria-label="Retry loading dashboard data"
           >
             Retry
           </Button>
@@ -116,7 +117,7 @@ export default function DeveloperEngagementDashboard() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
       {/* Header Section */}
-      <header className="mb-8 bg-gradient-to-r from-indigo-700 to-purple-700 rounded-2xl p-6 text-white shadow-xl">
+      <header className="mb-8 bg-gradient-to-r from-indigo-700 to-purple-700 rounded-2xl p-6 text-white shadow-xl" aria-busy={isFetching}>
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-bold">PLDG Developer Engagement</h1>
@@ -131,9 +132,11 @@ export default function DeveloperEngagementDashboard() {
               size="sm"
               onClick={refresh}
               disabled={isFetching}
+              aria-label={isFetching ? 'Refreshing dashboard data' : 'Refresh dashboard data'}
+              aria-busy={isFetching}
               className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border-white/20"
             >
-              <RefreshCw className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
+              <RefreshCw aria-hidden="true" className={`w-4 h-4 ${isFetching ? 'animate-spin' : ''}`} />
               Refresh Data
             </Button>
           </div>
@@ -179,4 +182,4 @@ export default function DeveloperEngagementDashboard() {
       </div>
     </div>
   );
-} 
+}
