@@ -1,12 +1,15 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { Providers } from '@/components/providers/Providers'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Toaster } from 'sonner';
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = localFont({
+  src: '../fonts/inter-var.woff2',
+  variable: '--font-inter',
+})
 
 export const metadata = {
   title: 'Developer Engagement Dashboard',

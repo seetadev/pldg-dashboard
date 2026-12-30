@@ -20,7 +20,7 @@ export function AISearch({ data, onDateRangeChange }: AISearchProps) {
 
   const handleSearch = async () => {
     if (!query.trim() || !data) return;
-    
+
     setIsSearching(true);
     try {
       const response = await fetch('/api/ai/search', {
@@ -53,36 +53,37 @@ export function AISearch({ data, onDateRangeChange }: AISearchProps) {
         <CardTitle className="text-lg font-medium">AI Insights Search</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex gap-2 mb-4">
+        <form role="search" aria-label="AI insights" className="flex gap-2 mb-4" onSubmit={(event) => { event.preventDefault(); void handleSearch(); }}>
           <div className="flex-1">
             <Input
               placeholder="Ask about contributors, trends, or specific metrics..."
+              aria-label="Search dashboard insights"
               value={query}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
-              onKeyDown={(e: React.KeyboardEvent) => e.key === 'Enter' && handleSearch()}
               className="w-full"
             />
           </div>
-          <Button 
-            onClick={handleSearch}
+          <Button
             disabled={isSearching}
+            aria-label={isSearching ? 'Searching dashboard insights' : 'Search dashboard insights'}
+            aria-busy={isSearching}
             className="flex items-center gap-2"
           >
             {isSearching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
             ) : (
-              <Search className="h-4 w-4" />
+              <Search aria-hidden="true" className="h-4 w-4" />
             )}
             Search
           </Button>
-        </div>
-        
+        </form>
+
         {result && (
-          <div className="p-4 bg-muted rounded-lg">
+          <div className="p-4 bg-muted rounded-lg" role="status" aria-live="polite">
             <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: result }} />
           </div>
         )}
       </CardContent>
     </Card>
   );
-} 
+}

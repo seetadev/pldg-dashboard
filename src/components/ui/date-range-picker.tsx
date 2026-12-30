@@ -28,12 +28,13 @@ export function DateRangePicker({
             id="date"
             variant="outline"
             size="sm"
+            aria-label={date?.from ? `Change date range, currently ${format(date.from, 'LLL dd, y')}${date.to ? ` to ${format(date.to, 'LLL dd, y')}` : ''}` : 'Choose date range'}
             className={cn(
               'w-full justify-start text-left font-normal h-9',
               !date && 'text-muted-foreground'
             )}
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
+            <CalendarIcon aria-hidden="true" className="mr-2 h-4 w-4" />
             {date?.from ? (
               date.to ? (
                 <>
@@ -65,4 +66,4 @@ export function DateRangePicker({
       </Popover>
     </div>
   );
-} 
+}

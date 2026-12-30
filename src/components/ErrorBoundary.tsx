@@ -36,6 +36,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             </p>
             <button
               onClick={() => window.location.reload()}
+              aria-label="Refresh page after dashboard error"
               className="text-primary hover:underline"
             >
               Refresh Page
@@ -47,4 +48,4 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
     return this.props.children;
   }
-} 
+}
